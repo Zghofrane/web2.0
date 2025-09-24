@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Auteurs</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .author { border: 1px solid #ccc; margin: 10px 0; padding: 10px; border-radius: 5px; }
+        img { width: 100px; height: auto; margin-right: 10px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <h1>Liste des Auteurs</h1>
+    <div>
+        {% if authors is defined and authors is not empty %}
+            {% for author in authors %}
+                <a href="{{ path('author_details', {'id': author.id}) }}">Détails</a>
+                <br>
+                <div class="author">
+                    <img src="{{ author.picture }}" alt="{{ author.username }}">
+                    <h3>{{ author.username|upper }}</h3>
+                    <p>Email: {{ author.email }}</p>
+                    <p>Livres: {{ author.nb_books }}</p>
+                </div>
+            {% endfor %}
+            <p>Total d'auteurs : {{ authors|length }}</p>
+            <p>Total de livres : {{ totalBooks }}</p>
+        {% else %}
+            <p>Aucun auteur trouvé.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

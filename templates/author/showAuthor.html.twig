@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de l'Auteur</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        img { width: 200px; height: auto; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Détails de {{ author.username|upper }}</h1>
+    <img src="{{ author.picture }}" alt="{{ author.username }}">
+    <p><strong>Email:</strong> {{ author.email }}</p>
+    <p><strong>Nombre de livres:</strong> {{ author.nb_books }}</p>
+    <a href="{{ path('authors_list') }}">Retour à la liste</a>
+</body>
+</html>
